@@ -1,0 +1,14 @@
+{
+  "name": "l2it-skills",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Claude skills for Listen2it: put audio on your own video, or score it, with local ffmpeg",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"skills/**/*.test.mjs\" \"scripts/*.test.mjs\"",
+    "package": "node scripts/package_skills.mjs"
+  }
+}
