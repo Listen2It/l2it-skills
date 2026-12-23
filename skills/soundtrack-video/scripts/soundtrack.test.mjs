@@ -54,6 +54,7 @@ import {
 import { hitTime } from './sfx_hit.mjs';
 import {
   combineEvents,
+  concatLine,
   defaultFrameCount,
   eventType,
   mergeEvents,
@@ -1864,3 +1865,11 @@ test('a cue moves onto the beat only when the move is small and the grid is trus
 function round(n) {
   return Number(n.toFixed(2));
 }
+
+test('a frame list line survives a folder name with an apostrophe', () => {
+  // ffmpeg reads '\'' as: close the quote, an escaped quote, open the quote again
+  assert.equal(
+    concatLine("/Users/john/John's videos/f1.jpg"),
+    String.raw`file '/Users/john/John'\''s videos/f1.jpg'`
+  );
+});
