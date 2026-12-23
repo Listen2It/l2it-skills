@@ -1,6 +1,6 @@
 {
   "name": "listen2it",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Put Listen2it audio on a video on your own computer, or add narration, sound effects and music to it, with local ffmpeg. The video is never uploaded. Needs the Listen2it connector, and Claude Code or Claude desktop with the video's folder added.",
   "author": {
     "name": "Listen2it",
