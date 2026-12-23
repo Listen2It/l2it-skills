@@ -1,0 +1,17 @@
+{
+  "name": "listen2it-skills",
+  "owner": {
+    "name": "Listen2it",
+    "url": "https://www.getlisten2it.com/"
+  },
+  "metadata": {
+    "description": "Listen2it skills for working on a video on your own computer"
+  },
+  "plugins": [
+    {
+      "name": "listen2it",
+      "source": "./",
+      "description": "Put Listen2it audio on a video on your own computer, or add narration, sound effects and music to it, with local ffmpeg. The video is never uploaded."
+    }
+  ]
+}
