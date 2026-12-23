@@ -9,13 +9,13 @@ The video can be hundreds of megabytes, the audio is a few. So the video never l
 
 ## Before you start
 
-1. Check that ffmpeg is installed: run `ffmpeg -version` and `ffprobe -version`.
-   If either is missing, tell the user and give the install command, but do not install anything without asking:
-   - Windows: `winget install Gyan.FFmpeg`
-   - macOS: `brew install ffmpeg`
-   - Linux: `sudo apt install ffmpeg`
-2. Check that Node 18 or newer is available: `node --version`.
-3. Make sure you know which video file on the computer to use. Ask if it is not clear.
+1. Check the computer is set up. The user may not be technical, so explain anything missing in plain words, offer to install it, and install only after they say yes.
+   - Run `node --version`. If Node is missing or older than 18, it is needed first:
+     - Windows: `winget install OpenJS.NodeJS.LTS`. Windows may ask the user to allow it. Until Claude is restarted, run Node as `"C:\Program Files\nodejs\node.exe"`.
+     - macOS: the installer from https://nodejs.org, or `brew install node` if Homebrew is there.
+     - Linux: the installer from https://nodejs.org (apt often has an old Node).
+   - Run `node <folder of this file>/scripts/check_setup.mjs`. It finds ffmpeg even when a fresh install is not on the PATH yet, and lists anything missing with the install command for this computer. Offer that command, run it if the user agrees, then run the check again. Go on only when it says `Ready`.
+2. Make sure you know which video file on the computer to use. Ask if it is not clear.
 
 ## Steps
 

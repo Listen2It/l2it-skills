@@ -7,6 +7,7 @@
 // long it took. That is what lets a sound be chosen for what moved, not only for how much moved.
 
 import { spawn } from 'node:child_process';
+import { findTool } from './check_setup.mjs';
 
 export const FPS = 20;
 export const WIDTH = 192;
@@ -256,7 +257,7 @@ export function findLocalEvents(videoPath, { minCells = MIN_CELLS } = {}) {
   return new Promise((resolve, reject) => {
     const args = ['-v', 'error', '-i', videoPath, '-an'];
     args.push('-vf', `fps=${FPS},scale=${WIDTH}:${HEIGHT},format=gray`, '-f', 'rawvideo', '-');
-    const child = spawn('ffmpeg', args, {
+    const child = spawn(findTool('ffmpeg'), args, {
       stdio: ['ignore', 'pipe', 'pipe'],
       timeout: FFMPEG_TIMEOUT_MS,
     });

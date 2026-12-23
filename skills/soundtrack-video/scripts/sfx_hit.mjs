@@ -3,6 +3,7 @@
 // begin with silence or a slow build.
 
 import { spawn } from 'node:child_process';
+import { findTool } from './check_setup.mjs';
 
 const RATE = 8000;
 const ONSET_RATIO = 0.25;
@@ -31,7 +32,7 @@ export function hitTime(samples, rate = RATE) {
 export function decodeMono(file) {
   return new Promise((resolve, reject) => {
     const child = spawn(
-      'ffmpeg',
+      findTool('ffmpeg'),
       ['-v', 'error', '-i', file, '-vn', '-ac', '1', '-ar', String(RATE), '-f', 's16le', '-'],
       { stdio: ['ignore', 'pipe', 'pipe'], timeout: DECODE_TIMEOUT_MS }
     );

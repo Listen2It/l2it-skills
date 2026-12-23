@@ -1,6 +1,7 @@
 // Helpers shared by the scripts of this skill: ffprobe, ffmpeg and argument checks.
 
 import { spawn, spawnSync } from 'node:child_process';
+import { findTool } from './check_setup.mjs';
 
 const FFMPEG_TIMEOUT_MS = 30 * 60 * 1000;
 
@@ -10,7 +11,7 @@ export function fail(message) {
 
 export function probe(file, label) {
   const res = spawnSync(
-    'ffprobe',
+    findTool('ffprobe'),
     ['-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', file],
     { encoding: 'utf8', timeout: 60_000 }
   );
@@ -35,7 +36,7 @@ export function probe(file, label) {
 // Runs ffmpeg and resolves with its stderr (some filters report there). Never overwrites a file.
 export function runFfmpeg(args, { loglevel = 'error', keep = 20_000 } = {}) {
   return new Promise((resolve, reject) => {
-    const child = spawn('ffmpeg', ['-hide_banner', '-loglevel', loglevel, '-n', ...args], {
+    const child = spawn(findTool('ffmpeg'), ['-hide_banner', '-loglevel', loglevel, '-n', ...args], {
       stdio: ['ignore', 'ignore', 'pipe'],
       timeout: FFMPEG_TIMEOUT_MS,
     });
