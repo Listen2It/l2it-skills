@@ -59,10 +59,27 @@ upload expects.
 
 ## Install in Claude Code
 
-Unzip each file into your skills folder, so you end up with
-`~/.claude/skills/soundtrack-video/SKILL.md` and
+This repository is a plugin marketplace, so Claude Code installs both skills from
+GitHub in one step (Claude Code 2.1.275 or later):
+
+```
+/plugin install listen2it --marketplace Listen2It/l2it-skills
+```
+
+On an older Claude Code, add the marketplace first:
+
+```
+/plugin marketplace add Listen2It/l2it-skills
+/plugin install listen2it@listen2it-skills
+```
+
+Updates arrive with `/plugin marketplace update listen2it-skills`. Start a new session
+after installing.
+
+Without the plugin, you can still unzip each release file into your skills folder, so
+you end up with `~/.claude/skills/soundtrack-video/SKILL.md` and
 `~/.claude/skills/merge-audio-into-video/SKILL.md`. On Windows the folder is
-`%USERPROFILE%\.claude\skills\`. Start a new session.
+`%USERPROFILE%\.claude\skills\`.
 
 ## Check it works
 

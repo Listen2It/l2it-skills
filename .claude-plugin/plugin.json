@@ -1,0 +1,13 @@
+{
+  "name": "listen2it",
+  "version": "0.3.0",
+  "description": "Put Listen2it audio on a video on your own computer, or add narration, sound effects and music to it, with local ffmpeg. The video is never uploaded. Needs the Listen2it connector, and Claude Code or Claude desktop with the video's folder added.",
+  "author": {
+    "name": "Listen2it",
+    "url": "https://www.getlisten2it.com/"
+  },
+  "homepage": "https://github.com/Listen2It/l2it-skills",
+  "repository": "https://github.com/Listen2It/l2it-skills",
+  "license": "MIT",
+  "keywords": ["video", "audio", "ffmpeg", "narration", "sound effects", "music", "listen2it"]
+}
