@@ -37,8 +37,12 @@ works and still wins where it disagrees, but it is an example, not what the skil
 ## Before you start
 
 1. Check that this is a place that can run commands next to the user's video: run `pwd`, and check the video path exists. If the video is not reachable from here, stop and say so. Claude Code and Cowork on a local folder work. A cloud session linked to the desktop app works only for videos in a connected folder (it shows up under `~/mnt/<folder>`). The plain chat tab does not work. For a single audio on a video, `merge_audio_into_video` can be used instead.
-2. Check `ffmpeg -version`, `ffprobe -version` and `node --version` (18 or newer). If one is missing, tell the user and give the install command, but do not install anything without asking:
-   - Windows: `winget install Gyan.FFmpeg`, macOS: `brew install ffmpeg`, Linux: `sudo apt install ffmpeg`
+2. Check the computer is set up. The user may not be technical, so explain anything missing in plain words, offer to install it, and install only after they say yes.
+   - Run `node --version`. If Node is missing or older than 18, it is needed first:
+     - Windows: `winget install OpenJS.NodeJS.LTS`. Windows may ask the user to allow it. Until Claude is restarted, run Node as `"C:\Program Files\nodejs\node.exe"`.
+     - macOS: the installer from https://nodejs.org, or `brew install node` if Homebrew is there.
+     - Linux: the installer from https://nodejs.org (apt often has an old Node).
+   - Run `node <scripts>/check_setup.mjs`, where `<scripts>` is this skill's `scripts` folder. It finds ffmpeg even when a fresh install is not on the PATH yet, and lists anything missing with the install command for this computer. Offer that command, run it if the user agrees, then run the check again. Go on only when it says `Ready`.
 3. The scripts may not be next to the video (in a sandbox they are not). Copy the whole `scripts` folder of this skill to a new temporary folder first and run them from there. They only need each other.
 4. Make sure you know which video file to use, and which organisation and project the audio should be made in (`list_organisations`, `list_projects`).
 5. **Check the audio links can be downloaded, before anything is paid for.** Make one small free sound first (`generate_sound_effect`, 1 second) and download it with `curl -L -o "<temp>/test.mp3" "<audio_url>"`. If the answer is HTTP 403 or "no rule allows host", the network of this place blocks Listen2it's audio hosts. Tell the user plainly:

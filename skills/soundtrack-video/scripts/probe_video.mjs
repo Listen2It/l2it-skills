@@ -237,6 +237,14 @@ async function canLabel() {
   }
 }
 
+// ffmpeg's concat list quotes with ', so a ' in the path is closed, escaped and reopened
+export function concatLine(file) {
+  return `file '${file
+    .split(path.sep)
+    .join('/')
+    .replaceAll("'", String.raw`'\''`)}'`;
+}
+
 // Contact sheets of up to 5 x 4 pictures, in time order, left to right and top to bottom.
 async function writeSheets(frames, folder, layout = FRAME_SHEET) {
   const per = layout.columns * layout.rows;
@@ -246,10 +254,7 @@ async function writeSheets(frames, folder, layout = FRAME_SHEET) {
     const columns = Math.min(layout.columns, group.length);
     const rows = Math.ceil(group.length / columns);
     const list = path.join(folder, '.frames', `${layout.prefix}${sheets.length}.txt`);
-    const lines = group.flatMap((f) => [
-      `file '${f.file.split(path.sep).join('/')}'`,
-      'duration 1',
-    ]);
+    const lines = group.flatMap((f) => [concatLine(f.file), 'duration 1']);
     writeFileSync(list, lines.join('\n'));
     const file = path.join(
       folder,

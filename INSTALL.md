@@ -20,9 +20,29 @@ bigger files, or when you would rather the video stayed on your computer.
 - An assistant that can run commands on your computer: Claude Code, or Claude desktop
   with file access. A plain browser chat on claude.ai cannot reach your video, so the
   skills cannot work there.
-- [ffmpeg](https://ffmpeg.org/download.html) and ffprobe on your PATH.
-- Node 18 or newer (`soundtrack-video` only).
+- [ffmpeg](https://ffmpeg.org/download.html) and ffprobe, a full build that can write H.264
+  video (it includes `libx264`). The usual installs below are.
+- Node 18 or newer, for both skills.
 - The Listen2it connector added and signed in. Add it in Claude under **Settings, Connectors, Add custom connector** with the Listen2it server URL.
+
+You do not have to set these up by hand. The first time a skill runs, the assistant
+checks this computer and tells you what is missing, then offers to install it. It only
+installs after you say yes. If you would rather do it yourself:
+
+| Computer | ffmpeg                       | Node                                     |
+| -------- | ---------------------------- | ---------------------------------------- |
+| Windows  | `winget install Gyan.FFmpeg` | `winget install OpenJS.NodeJS.LTS`       |
+| macOS    | `brew install ffmpeg`        | the installer from https://nodejs.org    |
+| Linux    | `sudo apt install ffmpeg`    | the installer from https://nodejs.org    |
+
+On a Mac without Homebrew, download ffmpeg and ffprobe from a macOS build linked on
+https://ffmpeg.org/download.html and put both files in a folder called `.listen2it/bin`
+in your home folder. The skills look there. They also find ffmpeg in a folder named by
+the `LISTEN2IT_FFMPEG_DIR` setting, and right after a Windows or Homebrew install,
+before Claude is restarted. Node needs a restart of Claude to be found.
+
+To check a computer by hand, run `node scripts/check_setup.mjs` from either skill's
+folder. It says `Ready`, or what is missing and how to install it.
 
 ## Install in Claude (web or desktop)
 
