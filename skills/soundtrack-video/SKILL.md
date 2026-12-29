@@ -5,6 +5,8 @@ description: Add voice-over, sound effects and music to a video file on the user
 
 # Add a soundtrack to a local video
 
+If you are building this video in code yourself, stop here and use `narrate-coded-video` first: the scenes should be timed to the voice, not the voice fitted to a finished render.
+
 The video can be hundreds of megabytes and never leaves this computer. Only a few small pictures taken from it are looked at, and Listen2it makes the sounds as small audio files. ffmpeg puts them together here. If the video already has speech, only its sound (never the video) may be sent for voice isolation, and only after the user says yes.
 
 ## What to ask, and what to work out
