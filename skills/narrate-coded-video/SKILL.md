@@ -46,7 +46,7 @@ For a video file that already exists, use `merge-audio-into-video` (one audio on
    `to_make` is the lines with no audio yet, or whose words or voice changed. `words` is the cost, 1 credit per word. Check it with `estimate_credits` (feature `speech`), tell the user, and wait for a yes.
 4. **Make the audio** for the `to_make` lines only, with `create_audio_batch`, up to 12 lines a call. Then `get_audio_status` for each until it is ready. If a line comes back `unknown`, look for it with `list_audio` before making it again.
 5. **Download each one** under its id: `curl -fL -o "<folder>/narration/audio/<id>.mp3" "<audio_url>"`. If the network of this place blocks the link, tell the user which host to allow, or ask them to download the files into that folder themselves.
-6. **Time the scenes**, right after the download:
+6. **Time the scenes**, right after the download and before any other change to the script. This is what records which words each file was made from:
 
    ```
    node <folder of this file>/scripts/narration.mjs build --dir "<folder>/narration"
@@ -67,7 +67,7 @@ Edit the line in `script.json` and go again from step 3. Only that line is made 
 
 ## Music and effects
 
-`generate_music` and `generate_sound_effect` use no credits. Ask for music as long as `duration_seconds` with `instrumental` true, keep it well under the voice, and place effects by the scene times. For a full score, render first and give the finished file to the `soundtrack-video` skill.
+`generate_music` and `generate_sound_effect` use credits: music by its length, an effect a fixed amount each. Check with `estimate_credits` (features `music` and `sound-effect`) and add it to the cost the user agrees to. Ask for music as long as `duration_seconds` with `instrumental` true, keep it well under the voice, and place effects by the scene times. For a full score, render first and give the finished file to the `soundtrack-video` skill.
 
 ## Rules
 

@@ -29,9 +29,9 @@ wrong.
 
 If nobody answers, take the defaults, say in one line which you took, and carry on as far as the
 plan: narration on, a neutral explainer voice, tone from the subject. Do not stall a run waiting
-for an answer. Paid work still waits for a yes, and that rule does not bend: build everything free
-(the probe, the parts, the kit, the sound effects, the music, the cue sheet), then stop and show
-the plan with its cost.
+for an answer. Paid work still waits for a yes, and that rule does not bend: do everything free
+(the probe, the parts, the music briefs, a kit you already have or a made library), then stop and
+show the plan with its cost.
 
 Everything below is a default, not a question. A fully specified brief like `PROMPT.txt` still
 works and still wins where it disagrees, but it is an example, not what the skill needs.
@@ -47,8 +47,8 @@ works and still wins where it disagrees, but it is an example, not what the skil
    - Run `node <scripts>/check_setup.mjs`, where `<scripts>` is this skill's `scripts` folder. It finds ffmpeg even when a fresh install is not on the PATH yet, and lists anything missing with the install command for this computer. Offer that command, run it if the user agrees, then run the check again. Go on only when it says `Ready`.
 3. The scripts may not be next to the video (in a sandbox they are not). Copy the whole `scripts` folder of this skill to a new temporary folder first and run them from there. They only need each other.
 4. Make sure you know which video file to use, and which organisation and project the audio should be made in (`list_organisations`, `list_projects`).
-5. **Check the audio links can be downloaded, before anything is paid for.** Make one small free sound first (`generate_sound_effect`, 1 second) and download it with `curl -L -o "<temp>/test.mp3" "<audio_url>"`. If the answer is HTTP 403 or "no rule allows host", the network of this place blocks Listen2it's audio hosts. Tell the user plainly:
-   - The blocked hosts are the ones in the link, for example `…-l2itaudiobucket-….s3.amazonaws.com` and `…-l2itaudiopreviewbucket-….s3.amazonaws.com`.
+5. **Check the audio links can be downloaded, before anything is paid for.** Make one short `preview_speech` first (free) and download it with `curl -L -o "<temp>/test.mp3" "<audio_url>"`. If the answer is HTTP 403 or "no rule allows host", the network of this place blocks Listen2it's audio hosts. Tell the user plainly:
+   - The blocked hosts are the ones in the link, for example `…-l2ittempaudiobucket-….s3.amazonaws.com` for previews, `…-l2itaudiobucket-….s3.amazonaws.com` for narration and `…-l2itaudiopreviewbucket-….s3.amazonaws.com` for music and effects. All three have to be allowed.
    - An admin can allow them in Organization settings > Capabilities > Code execution > Allow network egress. A change only applies to a new conversation.
    - Until then the user can download each audio link in their browser into a folder you name, with the file names you give (`line1.mp3`, `sfx_door.mp3`, `music_1.mp3`), and you carry on from that folder.
 
@@ -89,8 +89,8 @@ works and still wins where it disagrees, but it is an example, not what the skil
    - **Sound effects**: `event_classes` rules, not one line per event (see "Sound effects: the kit and the cue sheet" below). Ten rules and a few exceptions cover a four minute explainer.
    - **Background sound**: one sound per scene that fills the scene.
    - **Music**: one brief per mood (mood, pace, instrument, "no vocals"). A video with one mood needs one piece, as long as the video (up to 240 seconds; longer videos loop it).
-   - **Credits**: narration words (1 credit per word) plus the isolation cost, if any.
-   - **Check before showing it**: save the narration (with the `text` of each line), dialogue, quiet beats, music, the probe `events` and `"auto_effects": true` (or the hand placed `effects`) as `plan.json` and run `node <scripts>/plan_check.mjs --plan "<temp>/plan.json" --duration <seconds>`. It reports the voice coverage, the longest stretch with no voice, the words per second of every line and the credits, and warns about a long silent stretch, a line that describes the picture, a line that is too fast or too slow for its slot, an event with no sound effect, and music that leaves a gap. Fix what it warns about, then show the plan with its coverage and credits.
+   - **Credits**: one total, made of narration words (1 credit per word), each piece of music (`estimate_credits` with feature `music` and its `duration_seconds`), each sound to generate (feature `sound-effect`, times how many) and the isolation, if any.
+   - **Check before showing it**: save the narration (with the `text` of each line), dialogue, quiet beats, music, the probe `events` and `"auto_effects": true` (or the hand placed `effects`) as `plan.json` and run `node <scripts>/plan_check.mjs --plan "<temp>/plan.json" --duration <seconds>`. It reports the voice coverage, the longest stretch with no voice, the words per second of every line and the narration credits, and warns about a long silent stretch, a line that describes the picture, a line that is too fast or too slow for its slot, an event with no sound effect, and music that leaves a gap. Fix what it warns about, then show the plan with its coverage and the total credits.
 4. **Get the sound kit.** One sound per event gives 150 unrelated noises. A kit gives a vocabulary: a small, dry sound for each kind of thing that happens, in many variants, each knowing where it meets the picture. Three ways to get one, best first.
    - **Reuse one.** The kit lives in a `sfx-kit` folder beside the video unless the user names another. If a `kit.json` is already there, use it and do nothing else. It costs nothing and it makes this video sound like the last one, which is what a house style is. Say which kit you used.
    - **A made library (best for a new kit).** SFX Kit is 320 CC0 sounds built for exactly this, with a recorded sync point, level and rate range for every one. Clone it once, anywhere stable:
@@ -101,11 +101,11 @@ works and still wins where it disagrees, but it is an example, not what the skil
      ```
 
      The import reads its catalogue and writes our `kit.json` against the files where they lie. Nothing is copied, nothing is generated, no credits, no ffmpeg. The sounds keep their own sync points, so nothing has to guess where they land, and their own levels, so the mixer leaves them alone. It is about 120 MB and CC0, so no attribution is needed.
-   - **Generate one (fallback).** When no library is available: `node <scripts>/sfx_kit.mjs --mode plan` lists 39 sounds with their prompts and lengths. Call `generate_sound_effect` for each (pass its `seconds`, never the default of 10), then `get_generated_audio`, and download each into `<kit>/raw/<id>.mp3` under the id the plan gives. Then `node <scripts>/sfx_kit.mjs --mode build --kit "<kit>" --raw "<kit>/raw"` trims the silence off the front, cuts each sound to its length, shapes its band and levels them alike. The generator always returns at least a second with a tail on it; played a hundred times that tail is a wash, so that step is not optional.
+   - **Generate one (fallback).** When no library is available. Every sound is charged, so a whole kit is expensive: `node <scripts>/sfx_kit.mjs --mode plan` lists 39 sounds with their prompts and lengths. Leave out the kinds this video does not use, put the cost of the rest (`estimate_credits` with feature `sound-effect`, times how many) in the plan, and wait for the yes in step 5. Then call `generate_sound_effect` for each (pass its `seconds`, never the default of 10), then `get_generated_audio`, and download each into `<kit>/raw/<id>.mp3` under the id the plan gives. Then `node <scripts>/sfx_kit.mjs --mode build --kit "<kit>" --raw "<kit>/raw"` trims the silence off the front, cuts each sound to its length, shapes its band and levels them alike. The generator always returns at least a second with a tail on it; played a hundred times that tail is a wash, so that step is not optional.
    - **Palettes.** With a library, a palette picks a softer or harder sound and nothing is processed, so there is nothing to build. With a generated kit, derive one per scene that needs its own colour: `node <scripts>/sfx_kit.mjs --mode palette --kit "<kit>" --palette sombre`.
 5. **Make the sounds** only after the user agrees to the plan and the cost:
-   - Narration is paid. Call `estimate_credits` for the isolation, count the words for the narration, tell the user the total, then `create_audio` for each line (or `create_audio_batch` for many lines) and check each until ready. Choose the voice with the user. Never make the same line twice.
-   - `generate_sound_effect` for each background sound, and `generate_music` for each cue `music_brief.mjs` wrote, passing its `prompt` and `seconds` with `instrumental` true. Then `get_generated_audio` until ready. Both cost nothing. The effects themselves come from the kit in step 4, not from here. Background sounds up to 30 seconds are repeated smoothly to fill their scene.
+   - Narration is paid. Call `estimate_credits` for the isolation, count the words for the narration, tell the user the total with the music and effects in it, then `create_audio` for each line (or `create_audio_batch` for many lines) and check each until ready. Choose the voice with the user. Never make the same line twice.
+   - `generate_sound_effect` for each background sound, and `generate_music` for each cue `music_brief.mjs` wrote, passing its `prompt` and `seconds` with `instrumental` true. Then `get_generated_audio` until ready. Both use credits, so make each one once. The effects themselves come from the kit in step 4, not from here. Background sounds up to 30 seconds are repeated smoothly to fill their scene.
 6. **Download the audio** into a temporary folder with `curl -L -o "<temp>/<name>.mp3" "<audio_url>"`. The links can be signed and temporary: do not print them more than needed. Check each file is not empty.
 7. **Build the cue sheet**, which decides what is actually heard:
 
@@ -306,7 +306,7 @@ Music or background sound shorter than its slot is repeated. The picture is copi
 - Never overwrite a file. If the script says the output exists, pick another name with `--out`.
 - Do not run ffmpeg yourself with other commands unless a script fails and the user agrees.
 - If a script prints an error, show it in plain words. Do not retry in a loop.
-- Do not start paid work (narration, isolation) before the user has agreed to the plan and the cost. Each paid call happens once per line or recording.
+- Do not start paid work (narration, isolation, music, generated sound effects) before the user has agreed to the plan and the cost. Each paid call happens once per line or recording.
 - Do not print signed audio links more than needed.
 
 ## Not covered here
