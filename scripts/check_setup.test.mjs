@@ -19,10 +19,15 @@ const on = (platform, files, env = {}, home = platform === 'win32' ? 'C:\\Users\
 });
 
 test('each skill carries the same setup check, since each zip has to stand alone', () => {
-  assert.equal(
-    readFileSync(copy('merge-audio-into-video'), 'utf8'),
-    readFileSync(copy('soundtrack-video'), 'utf8')
-  );
+  const original = readFileSync(copy('soundtrack-video'), 'utf8');
+  for (const skill of ['merge-audio-into-video', 'narrate-coded-video']) {
+    assert.equal(readFileSync(copy(skill), 'utf8'), original, skill);
+  }
+});
+
+test('the two skills with ffmpeg helpers carry the same copy of them', () => {
+  const helpers = (skill) => readFileSync(path.join(path.dirname(copy(skill)), 'common.mjs'), 'utf8');
+  assert.equal(helpers('narrate-coded-video'), helpers('soundtrack-video'));
 });
 
 test('a folder named in LISTEN2IT_FFMPEG_DIR comes first', () => {

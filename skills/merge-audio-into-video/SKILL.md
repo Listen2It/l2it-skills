@@ -5,6 +5,8 @@ description: Put a Listen2it audio (speech, dubbing, music) onto a video file on
 
 # Merge a Listen2it audio into a local video
 
+If you are building this video in code yourself, stop here and use `narrate-coded-video` first: the scenes should be timed to the voice, not the voice fitted to a finished render.
+
 The video can be hundreds of megabytes, the audio is a few. So the video never leaves the computer: only the audio is downloaded, and ffmpeg runs here.
 
 ## Before you start

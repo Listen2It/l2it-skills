@@ -188,7 +188,7 @@ export function checkPlan(plan, duration, target = TARGET_COVERAGE, cues = null)
     longest_gap_seconds: round(longest),
     quiet_beat_seconds: round(quietSeconds),
     words,
-    credits: words,
+    narration_credits: words,
     words_needed_for_target: Math.max(
       0,
       Math.round(target * duration * WORDS_PER_SECOND) - Math.round(words)
