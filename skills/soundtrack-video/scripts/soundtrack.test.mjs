@@ -815,7 +815,7 @@ test('plan_check reports voice coverage and the longest silent stretch', () => {
   };
   const res = checkPlan(plan, 100);
   assert.equal(res.words, 207);
-  assert.equal(res.credits, 207);
+  assert.equal(res.narration_credits, 207);
   assert.equal(res.voice_coverage_percent, 90);
   assert.equal(res.longest_gap_seconds, 6);
   assert.deepEqual(res.warnings, []);

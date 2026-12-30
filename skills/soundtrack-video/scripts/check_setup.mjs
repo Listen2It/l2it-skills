@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Finds ffmpeg and ffprobe, and checks this computer has what the skill needs. Both skills carry
+// Finds ffmpeg and ffprobe, and checks this computer has what the skill needs. Every skill carries
 // the same copy of this file, because each zip has to stand alone. A repo test keeps them equal.
 //
 //   node check_setup.mjs   says what is missing and how to install it, and exits 1 if anything is

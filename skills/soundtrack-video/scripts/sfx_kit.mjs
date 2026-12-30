@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Builds the sound kit: one small, dry sound per kind of thing that happens on screen, in three
 // variants, made once and kept. Generating one sound per event gives 150 unrelated noises; a kit
-// gives a vocabulary. Sound effects cost no credits, so the kit is free to make and free to remake.
+// gives a vocabulary. Every generated sound uses credits, so keep a kit once it is made, or import a
+// made library, which is free.
 //
 //   node sfx_kit.mjs --mode plan                          what to generate, as JSON
 //   node sfx_kit.mjs --mode build --kit kit --raw kit/raw turns the downloads into the kit

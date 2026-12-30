@@ -1,21 +1,22 @@
 # Listen2it skills
 
-Two Claude skills that work on a video file on your own computer, with your own ffmpeg.
+Three skills for Claude and Codex that work on a video on your own computer, with your own ffmpeg.
 The video is never uploaded.
 
 | Skill | What it does |
 |---|---|
 | [`merge-audio-into-video`](skills/merge-audio-into-video) | Puts a voiceover, dub or music you made in Listen2it onto your video |
 | [`soundtrack-video`](skills/soundtrack-video) | Adds narration, sound effects and music to your video, mute or with dialogue |
+| [`narrate-coded-video`](skills/narrate-coded-video) | Narrates a video the assistant builds in code (Remotion, three.js, HTML), with the scenes timed to the voice |
 
-They use the Listen2it connector for the sounds, so add that first. In Claude Code, both
-skills install from this repository as one plugin:
+They use the Listen2it connector for the sounds, so add that first. In Claude Code, all
+three install from this repository as one plugin:
 
 ```
 /plugin install listen2it --marketplace Listen2It/l2it-skills
 ```
 
-For the Claude app, and what the skills need, see [INSTALL.md](INSTALL.md).
+For the Claude app and Codex, and what the skills need, see [INSTALL.md](INSTALL.md).
 
 ## Working on the skills
 

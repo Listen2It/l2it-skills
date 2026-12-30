@@ -11,7 +11,7 @@
     {
       "name": "listen2it",
       "source": "./",
-      "description": "Put Listen2it audio on a video on your own computer, or add narration, sound effects and music to it, with local ffmpeg. The video is never uploaded."
+      "description": "Put Listen2it audio on a video on your own computer, or add narration, sound effects and music to it, with local ffmpeg. Or narrate a video the assistant builds in code, with the scenes timed to the voice. The video is never uploaded."
     }
   ]
 }

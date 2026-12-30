@@ -34,7 +34,7 @@ Same as `merge-audio-into-video`: copy the folder to `~/.claude/skills/soundtrac
 
 `ffmpeg`, `ffprobe` and Node 18 or newer. No npm packages. The filters used exist in ffmpeg 4.4 (the desktop app sandbox has 4.4.2). Contact sheet labels need `drawtext`; without it the times are in the JSON.
 
-The audio links are raw S3 hosts. Networks that block them (HTTP 403, "no rule allows host") need an admin to allow them under Organization settings > Capabilities > Code execution > Allow network egress, and the change only applies to a new conversation. The skill tests this with a free 1 second sound before any paid work.
+The audio links are raw S3 hosts. Networks that block them (HTTP 403, "no rule allows host") need an admin to allow them under Organization settings > Capabilities > Code execution > Allow network egress, and the change only applies to a new conversation. The skill tests this with a free voice preview before any paid work.
 
 ## Where the numbers come from
 
